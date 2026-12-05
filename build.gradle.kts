@@ -1,4 +1,4 @@
-
+import org.jetbrains.compose.desktop.application.dsl.AotMode
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
@@ -154,6 +154,9 @@ compose.desktop {
                 configurationFiles.from(project.file("compose-desktop.pro"))
                 obfuscate.set(true)
                 joinOutputJars.set(true)
+            }
+            aot {
+                mode = AotMode.AotPrebuild
             }
         }
     }
