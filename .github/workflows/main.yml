@@ -194,3 +194,76 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           path: artifacts
+
+
+
+
+  build-exe:
+    needs: release
+    strategy:
+      matrix:
+        os: [windows-latest, macos-latest]
+      fail-fast: false
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Install
+        timeout-minutes: 3
+        uses: actions/setup-java@v5
+        with:
+          distribution: 'corretto' # See 'Supported distributions' for available options
+          java-version: '25'
+
+      - name: Build Package
+        timeout-minutes: 6
+        run: "./gradlew packageReleaseDistributionForCurrentOS"
+        env:
+          _JAVA_OPTIONS: '-Duser.language=ja -Duser.country=JP'
+
+      - name: Upload artifact
+        timeout-minutes: 1
+        if: ${{ success() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: UberJar-${{ runner.os }}
+          path: |
+            build/compose/jars/*.jar
+
+      - name: Upload artifact to release
+        timeout-minutes: 1
+        if: ${{ success() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.release.outputs.release_tag }}
+        run: |
+          tag_title=$RELEASE_TAG
+          release_id=$(gh api repos/${{ github.repository }}/releases --jq ".[] | select(.draft == true and (.tag_name == \"$tag_title\" or .name == \"$tag_title\")) | .id" | head -n 1)
+
+          for file in build/compose/jars/*.jar; do
+            filename=$(basename "$file")
+
+            existing_asset_id=$(gh api "repos/${{ github.repository }}/releases/${release_id}/assets" --jq ".[] | select(.name == \"$filename\") | .id")
+            if [ -n "$existing_asset_id" ]; then
+              echo "Deleting existing asset ID: $existing_asset_id"
+              gh api --method DELETE "repos/${{ github.repository }}/releases/assets/${existing_asset_id}"
+            fi
+
+            echo "Uploading $filename to release ID $release_id..."
+            curl -s -S -X POST \
+              -H "Authorization: Bearer ${GH_TOKEN}" \
+              -H "Accept: application/vnd.github+json" \
+              -H "Content-Type: application/octet-stream" \
+              --data-binary @"$file" \
+              "https://uploads.github.com/repos/${{ github.repository }}/releases/${release_id}/assets?name=${filename}"
+          done
+        shell: bash
+
+      - name: Upload Kotlin build report
+        timeout-minutes: 1
+        uses: actions/upload-artifact@v7
+        with:
+          name: Kotlin build report-${{ runner.os }}
+          path: |
+            build/reports/kotlin-build
