@@ -16,7 +16,7 @@ dependencyResolutionManagement {
             library("koinAnnotations", "io.insert-koin", "koin-annotations").version("2.3.1")
             library("koinCompose", "io.insert-koin", "koin-compose").version("4.2.2")
             library("koinKspCompiler", "io.insert-koin", "koin-ksp-compiler").version("2.3.1")
-            library("kotlinSerialization", "org.jetbrains.kotlinx", "kotlinx-serialization-json").version("1.11.0")
+            library("kotlinSerialization", "org.jetbrains.kotlinx", "kotlinx-serialization-json").version("1.13.0")
             library("coroutines", "org.jetbrains.kotlinx", "kotlinx-coroutines-core-jvm").version("1.11.0")
             library("slf4j", "org.slf4j", "slf4j-api").version("2.0.20")
             library("reload4j", "org.slf4j", "slf4j-reload4j").version("2.0.20")
