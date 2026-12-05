@@ -24,7 +24,7 @@ dependencyResolutionManagement {
             library("jcef", "me.friwi", "jcefmaven").version("152.0.6")
             library("jsoup", "org.jsoup", "jsoup").version("1.23.1")
             library("okio", "com.squareup.okio", "okio").version("3.18.1")
-            version("compose", "1.12.1")
+            version("compose", "1.13.0")
             version("kover", "0.9.11")
             version("kotlin", "2.4.0")
             version("ksp", "2.3.9")
