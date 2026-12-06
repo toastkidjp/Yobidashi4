@@ -29,3 +29,8 @@ DawnCache/
 GPUCache/
 MediaDeviceSalts*
 local.properties
+
+# Native image
+runtime/
+app/
+main-release/
