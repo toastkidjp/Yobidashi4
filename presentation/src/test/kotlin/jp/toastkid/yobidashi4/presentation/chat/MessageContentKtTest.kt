@@ -8,8 +8,10 @@
 package jp.toastkid.yobidashi4.presentation.chat
 
 import androidx.compose.foundation.ContextMenuState
+import androidx.compose.ui.InternalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.platform.registerSkikoComposeImplementation
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasText
@@ -29,14 +31,18 @@ import jp.toastkid.yobidashi4.domain.model.chat.Source
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
+import java.util.Collections.emptyList
 
 class MessageContentKtTest {
 
     @RelaxedMockK
     private lateinit var viewModel: MessageContentViewModel
     
+    @OptIn(InternalComposeUiApi::class)
     @BeforeEach
     fun setUp() {
+        registerSkikoComposeImplementation()
+
         MockKAnnotations.init(this)
         every { viewModel.storeImage(any()) } just Runs
         every { viewModel.openLink(any()) } just Runs
