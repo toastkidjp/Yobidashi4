@@ -22,6 +22,7 @@ import jp.toastkid.yobidashi4.presentation.main.title.LauncherJarTimestampReader
 import jp.toastkid.yobidashi4.presentation.main.tray.MainTray
 import jp.toastkid.yobidashi4.presentation.slideshow.SlideshowWindow
 import jp.toastkid.yobidashi4.presentation.viewmodel.main.MainViewModel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.painterResource
@@ -35,6 +36,13 @@ fun launchMainApplication(exitProcessOnExit: Boolean = true) {
     JPopupMenu.setDefaultLightWeightPopupEnabled(false)
 
     application(exitProcessOnExit) {
+        if (System.getProperty("compose.aot.training-run") == "true") {
+            LaunchedEffect(Unit) {
+                delay(3000)
+                exitApplication()
+            }
+        }
+
         Application(LocalTextContextMenu)
     }
 }
