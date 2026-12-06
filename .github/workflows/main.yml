@@ -59,7 +59,7 @@ jobs:
         uses: actions/setup-java@v5
         with:
           distribution: 'corretto' # See 'Supported distributions' for available options
-          java-version: '21'
+          java-version: '25'
 
       - name: Build UberJar
         timeout-minutes: 6
@@ -128,7 +128,7 @@ jobs:
         uses: actions/setup-java@v5
         with:
           distribution: 'corretto' # See 'Supported distributions' for available options
-          java-version: '21'
+          java-version: '25'
           cache: gradle
 
       - name: Run Tests ONLY
