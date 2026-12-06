@@ -1,4 +1,6 @@
-#-ignorewarnings
+# For native image build
+-ignorewarnings
+-dontpreverify
 -dontnote **
 
 # JSR 305 annotations are for embedding nullability information.
