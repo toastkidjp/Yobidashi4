@@ -1,7 +1,9 @@
 package jp.toastkid.yobidashi4.presentation.photo
 
+import androidx.compose.ui.InternalComposeUiApi
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.platform.registerSkikoComposeImplementation
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.doubleClick
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -38,8 +40,11 @@ class PhotoTabViewKtTest {
     @MockK
     private lateinit var path: Path
 
+    @OptIn(InternalComposeUiApi::class)
     @BeforeEach
     fun setUp() {
+        registerSkikoComposeImplementation()
+
         MockKAnnotations.init(this)
         every { path.fileName } returns path
         every { path.toString() } returns "test.png"
