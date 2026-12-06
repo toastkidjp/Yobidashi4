@@ -61,7 +61,7 @@ allprojects {
 
     java {
         toolchain {
-            languageVersion.set(JavaLanguageVersion.of(21))
+            languageVersion.set(JavaLanguageVersion.of(25))
         }
     }
 
@@ -74,7 +74,7 @@ allprojects {
     tasks.withType<KotlinCompile>() {
 
         kotlin {
-            compilerOptions.jvmTarget.set(JvmTarget.JVM_21)
+            compilerOptions.jvmTarget.set(JvmTarget.JVM_25)
             compilerOptions.freeCompilerArgs = listOf(
                 "-Xjvm-default=all",
                 "-opt-in=kotlin.RequiresOptIn",
@@ -134,28 +134,35 @@ compose.desktop {
         nativeDistributions {
             packageVersion = rootProject.version.toString()
             description = "Yobidashi 4 is a Toast kid's super tool aop."
-            copyright = "(c) 2025 toastkidjp. All rights reserved."
+            copyright = "(c) 2026 toastkidjp. All rights reserved."
             vendor = "Toast kid"
             //licenseFile.set(project.file("LICENSE.txt"))
-            //includeAllModules = true
-            modules("java.instrument", "java.sql", "jdk.unsupported")
+            includeAllModules = true // Temporary
+            modules("java.instrument", "java.management", "java.sql", "java.naming", "java.net.http", "java.scripting", "java.sql", "jdk.incubator.vector", "jdk.unsupported")
+
             outputBaseDir.set(project.rootDir.resolve("."))
             targetFormats(
                 org.jetbrains.compose.desktop.application.dsl.TargetFormat.Exe
             )
             windows {
-                iconFile.set(project.file("presentation/src/main/resources/images/icon.png"))
+                iconFile.set(project.file("presentation/src/main/composeResources/drawable/icon.ico"))
+            }
+            macOS {
+                iconFile.set(project.file("presentation/src/main/composeResources/drawable/icon.ico"))
             }
         }
 
         buildTypes.release {
             proguard {
-                version.set("7.4.0")
+                version.set("7.9.1")
                 configurationFiles.from(project.file("compose-desktop.pro"))
-                obfuscate.set(true)
-                joinOutputJars.set(true)
+                //obfuscate.set(true)
+                //joinOutputJars.set(true)
+                isEnabled = false
             }
             aot {
+                logging = true
+
                 mode = AotMode.AotPrebuild
             }
         }
