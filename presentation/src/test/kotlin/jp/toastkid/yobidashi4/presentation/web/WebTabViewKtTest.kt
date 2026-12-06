@@ -9,6 +9,8 @@ package jp.toastkid.yobidashi4.presentation.web
 
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.ui.InternalComposeUiApi
+import androidx.compose.ui.platform.registerSkikoComposeImplementation
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
@@ -30,8 +32,11 @@ class WebTabViewKtTest {
     @RelaxedMockK
     private lateinit var viewModel: WebTabViewModel
 
+    @OptIn(InternalComposeUiApi::class)
     @BeforeEach
     fun setUp() {
+        registerSkikoComposeImplementation()
+
         MockKAnnotations.init(this)
 
         coEvery { viewModel.start(any()) } just Runs
