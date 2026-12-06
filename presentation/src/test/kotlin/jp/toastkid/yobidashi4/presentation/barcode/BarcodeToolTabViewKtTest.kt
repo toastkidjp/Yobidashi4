@@ -1,7 +1,9 @@
 package jp.toastkid.yobidashi4.presentation.barcode
 
 import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.ui.InternalComposeUiApi
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.platform.registerSkikoComposeImplementation
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
 import io.mockk.MockKAnnotations
@@ -19,8 +21,11 @@ class BarcodeToolTabViewKtTest {
     @RelaxedMockK
     private lateinit var viewModel: BarcodeToolTabViewModel
 
+    @OptIn(InternalComposeUiApi::class)
     @BeforeEach
     fun setUp() {
+        registerSkikoComposeImplementation()
+
         MockKAnnotations.init(this)
 
         every { viewModel.barcodeImage() } returns ImageBitmap(1, 1)
