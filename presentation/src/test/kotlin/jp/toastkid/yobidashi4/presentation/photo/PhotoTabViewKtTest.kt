@@ -106,7 +106,6 @@ class PhotoTabViewKtTest {
         }
     }
 
-    @OptIn(ExperimentalTestApi::class)
     @Test
     fun divideGif() {
         every { viewModel.divideGif(any()) } just Runs
