@@ -238,24 +238,22 @@ jobs:
         run: |
           tag_title=$RELEASE_TAG
           release_id=$(gh api repos/${{ github.repository }}/releases --jq ".[] | select(.draft == true and (.tag_name == \"$tag_title\" or .name == \"$tag_title\")) | .id" | head -n 1)
+          filename=main-release-${{ runner.os }}.zip
+          zip -r $filename main-release/
 
-          for file in build/compose/jars/*.jar; do
-            filename=$(basename "$file")
-
-            existing_asset_id=$(gh api "repos/${{ github.repository }}/releases/${release_id}/assets" --jq ".[] | select(.name == \"$filename\") | .id")
-            if [ -n "$existing_asset_id" ]; then
+          existing_asset_id=$(gh api "repos/${{ github.repository }}/releases/${release_id}/assets" --jq ".[] | select(.name == \"$filename\") | .id")
+          if [ -n "$existing_asset_id" ]; then
               echo "Deleting existing asset ID: $existing_asset_id"
               gh api --method DELETE "repos/${{ github.repository }}/releases/assets/${existing_asset_id}"
-            fi
+          fi
 
-            echo "Uploading $filename to release ID $release_id..."
-            curl -s -S -X POST \
+          echo "Uploading $filename to release ID $release_id..."
+          curl -s -S -X POST \
               -H "Authorization: Bearer ${GH_TOKEN}" \
               -H "Accept: application/vnd.github+json" \
               -H "Content-Type: application/octet-stream" \
               --data-binary @"$file" \
               "https://uploads.github.com/repos/${{ github.repository }}/releases/${release_id}/assets?name=${filename}"
-          done
         shell: bash
 
       - name: Upload Kotlin build report
