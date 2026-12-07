@@ -70,7 +70,6 @@ class PhotoTabViewKtTest {
         unmockkAll()
     }
 
-    @OptIn(ExperimentalTestApi::class)
     @Test
     fun photoTabView() {
         every { viewModel.showHandle() } just Runs
