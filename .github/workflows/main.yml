@@ -196,8 +196,6 @@ jobs:
           path: artifacts
 
 
-
-
   build-exe:
     needs: release
     strategy:
@@ -227,9 +225,9 @@ jobs:
         if: ${{ success() }}
         uses: actions/upload-artifact@v7
         with:
-          name: UberJar-${{ runner.os }}
+          name: NativeDistributions-${{ runner.os }}
           path: |
-            build/compose/jars/*.jar
+            main-release
 
       - name: Upload artifact to release
         timeout-minutes: 1
