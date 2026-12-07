@@ -36,6 +36,7 @@ import org.jetbrains.compose.resources.painterResource
 import org.koin.compose.koinInject
 import javax.swing.JPopupMenu
 import javax.swing.UIManager
+import kotlin.time.Duration.Companion.milliseconds
 
 @OptIn(ExperimentalFoundationApi::class)
 fun launchMainApplication(exitProcessOnExit: Boolean = true) {
@@ -45,7 +46,7 @@ fun launchMainApplication(exitProcessOnExit: Boolean = true) {
     application(exitProcessOnExit) {
         if (System.getProperty("compose.aot.training-run") == "true") {
             LaunchedEffect(Unit) {
-                delay(3000)
+                delay(3000.milliseconds)
                 exitApplication()
             }
         }
