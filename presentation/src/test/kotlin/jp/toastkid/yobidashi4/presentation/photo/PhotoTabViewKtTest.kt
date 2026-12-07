@@ -11,7 +11,6 @@ import androidx.compose.ui.InternalComposeUiApi
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.platform.registerSkikoComposeImplementation
-import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.doubleClick
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
@@ -123,7 +122,6 @@ class PhotoTabViewKtTest {
         }
     }
 
-    @OptIn(ExperimentalTestApi::class)
     @Test
     fun invisibleMenu() {
         every { viewModel.visibleMenu() } returns false
