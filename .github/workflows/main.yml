@@ -252,7 +252,7 @@ jobs:
               -H "Authorization: Bearer ${GH_TOKEN}" \
               -H "Accept: application/vnd.github+json" \
               -H "Content-Type: application/octet-stream" \
-              --data-binary @"$file" \
+              --data-binary @"$filename" \
               "https://uploads.github.com/repos/${{ github.repository }}/releases/${release_id}/assets?name=${filename}"
         shell: bash
 
