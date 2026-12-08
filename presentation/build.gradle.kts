@@ -41,3 +41,7 @@ compose.resources {
 ksp {
     arg("KOIN_DEFAULT_MODULE","false")
 }
+
+tasks.test {
+    systemProperty("skiko.test.ui.enabled", "true")
+}
