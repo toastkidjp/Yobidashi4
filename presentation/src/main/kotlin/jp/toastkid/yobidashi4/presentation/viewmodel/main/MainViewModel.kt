@@ -179,4 +179,6 @@ interface MainViewModel {
 
     fun clipText(text: CharSequence?)
 
+    fun startUpNanos(): Long
+
 }
