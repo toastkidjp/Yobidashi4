@@ -124,4 +124,8 @@ private fun ApplicationScope.Application(
     LaunchedEffect(viewModel.windowVisible()) {
         viewModel.exitApplicationIfNeed(::exitApplication)
     }
+
+    LaunchedEffect(Unit) {
+        mainViewModel.showSnackbar("Start up time: ${mainViewModel.startUpNanos() / 1000000}[ms]")
+    }
 }
