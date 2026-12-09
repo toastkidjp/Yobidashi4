@@ -25,6 +25,7 @@ dependencyResolutionManagement {
             library("jsoup", "org.jsoup", "jsoup").version("1.24.1")
             library("okio", "com.squareup.okio", "okio").version("3.18.2")
             library("composeDesktop", "org.jetbrains.compose.desktop", "desktop").versionRef("compose")
+            library("composeResources", "org.jetbrains.compose.components", "components-resources").versionRef("compose")
             version("compose", "1.13.0")
             version("kover", "0.9.11")
             version("kotlin", "2.5.0")
