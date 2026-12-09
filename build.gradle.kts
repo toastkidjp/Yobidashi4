@@ -142,7 +142,8 @@ compose.desktop {
 
             outputBaseDir.set(project.rootDir.resolve("."))
             targetFormats(
-                org.jetbrains.compose.desktop.application.dsl.TargetFormat.Exe
+                org.jetbrains.compose.desktop.application.dsl.TargetFormat.Exe,
+                org.jetbrains.compose.desktop.application.dsl.TargetFormat.Dmg
             )
             windows {
                 iconFile.set(project.file("presentation/src/main/composeResources/drawable/icon.ico"))
