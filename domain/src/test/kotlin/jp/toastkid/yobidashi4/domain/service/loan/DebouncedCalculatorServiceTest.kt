@@ -10,7 +10,6 @@ import io.mockk.unmockkAll
 import io.mockk.verify
 import jp.toastkid.yobidashi4.domain.model.loan.Factor
 import jp.toastkid.yobidashi4.domain.model.loan.LoanPayment
-import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
@@ -38,8 +37,6 @@ class DebouncedCalculatorServiceTest {
 
     @MockK
     private lateinit var calculator: LevelPaymentCalculator
-
-    private val ioDispatcher: CoroutineDispatcher = Dispatchers.Unconfined
 
     @BeforeEach
     fun setUp() {
