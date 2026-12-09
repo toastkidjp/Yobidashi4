@@ -836,4 +836,12 @@ class MainViewModelImplementation(
         showSnackbar("Clip text: $text")
     }
 
+    override fun startUpNanos(): Long {
+        return System.nanoTime() - startUpNanos
+    }
+
+    companion object {
+        private val startUpNanos = System.nanoTime()
+    }
+
 }
