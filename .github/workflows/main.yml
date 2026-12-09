@@ -260,7 +260,7 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: build-reports-${{ runner.os }}
+          name: build-failure-reports-${{ runner.os }}
           path: |
             /Users/runner/work/Yobidashi4/Yobidashi4/build/reports/
             /Users/runner/work/Yobidashi4/Yobidashi4/build/compose/logs/
