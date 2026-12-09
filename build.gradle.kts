@@ -149,7 +149,7 @@ compose.desktop {
                 iconFile.set(project.file("presentation/src/main/composeResources/drawable/icon.ico"))
             }
             macOS {
-                iconFile.set(project.file("presentation/src/main/composeResources/drawable/icon.ico"))
+                iconFile.set(project.file("presentation/src/main/composeResources/drawable/icon_macos.icns"))
             }
         }
 
