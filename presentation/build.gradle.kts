@@ -17,7 +17,7 @@ repositories {
 
 dependencies {
     implementation(libraries.composeDesktop)
-    implementation(compose.components.resources)
+    implementation(libraries.composeResources)
 
     implementation(project(path = ":domain"))
 
