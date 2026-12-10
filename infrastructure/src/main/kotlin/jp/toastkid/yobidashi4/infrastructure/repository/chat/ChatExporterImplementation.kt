@@ -1,13 +1,20 @@
+/*
+ * Copyright (c) 2026 toastkidjp.
+ * All rights reserved. This program and the accompanying materials
+ * are made available under the terms of the Eclipse Public License v1.0
+ * which accompany this distribution.
+ * The Eclipse Public License is available at http://www.eclipse.org/legal/epl-v10.html.
+ */
 package jp.toastkid.yobidashi4.infrastructure.repository.chat
 
+import jp.toastkid.yobidashi4.domain.model.chat.Chat
+import jp.toastkid.yobidashi4.domain.repository.chat.ChatExporter
+import org.koin.core.annotation.Single
 import java.nio.charset.StandardCharsets
 import java.nio.file.Files
 import java.nio.file.Path
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
-import jp.toastkid.yobidashi4.domain.model.chat.Chat
-import jp.toastkid.yobidashi4.domain.repository.chat.ChatExporter
-import org.koin.core.annotation.Single
 
 @Single
 class ChatExporterImplementation : ChatExporter {
