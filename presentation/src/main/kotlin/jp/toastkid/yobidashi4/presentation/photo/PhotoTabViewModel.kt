@@ -208,7 +208,7 @@ class PhotoTabViewModel(
         val imageBitmap = photoStreamLoader(path).use { inputStream ->
             try {
                 inputStream.readAllBytes().decodeToImageBitmap()
-            } catch (e: IllegalArgumentException) {
+            } catch (_: IllegalArgumentException) {
                 null
             }
         } ?: return
