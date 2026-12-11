@@ -30,7 +30,6 @@ import jp.toastkid.yobidashi4.library.resources.ic_down
 import jp.toastkid.yobidashi4.library.resources.ic_up
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.decodeToImageBitmap
 import org.koin.core.annotation.Factory
 import org.koin.core.component.KoinComponent
@@ -203,7 +202,6 @@ class PhotoTabViewModel(
         updateColorFilter()
     }
 
-    @OptIn(ExperimentalResourceApi::class)
     fun launch(path: Path) {
         focusRequester().requestFocus()
 
