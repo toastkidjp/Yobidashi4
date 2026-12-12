@@ -60,6 +60,7 @@ class PhotoTabViewKtTest {
         every { viewModel.launch(any()) } just Runs
         every { viewModel.visibleMenu() } returns true
         every { viewModel.scale() } returns 1f
+        every { viewModel.colorFilter() } returns ColorFilterMaterial.empty()
 
         tab = PhotoTab(path)
     }
