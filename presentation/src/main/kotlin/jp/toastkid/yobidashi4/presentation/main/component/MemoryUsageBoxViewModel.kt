@@ -5,6 +5,7 @@ import jp.toastkid.yobidashi4.domain.service.memory.MemoryUsage
 import jp.toastkid.yobidashi4.presentation.viewmodel.main.MainViewModel
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
+import java.util.concurrent.atomic.AtomicReference
 
 class MemoryUsageBoxViewModel : KoinComponent {
 
@@ -19,6 +20,16 @@ class MemoryUsageBoxViewModel : KoinComponent {
     fun totalMemory() = "Total memory: ${memoryUsage.value.totalMemory()}"
 
     fun usedMemory() = "Used memory: ${memoryUsage.value.usedMemory()}"
+
+    private val jarPath = AtomicReference("")
+
+    init {
+        ProcessHandle.current().info().command().ifPresent {
+            jarPath.set(it)
+        }
+    }
+
+    fun jarPath(): String = jarPath.get()
 
     fun clickClose() {
         viewModel.switchMemoryUsageBox()
