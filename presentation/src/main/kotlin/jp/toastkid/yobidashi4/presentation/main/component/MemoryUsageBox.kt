@@ -30,17 +30,21 @@ fun MemoryUsageBox() {
         elevation = 4.dp
     ) {
         Box {
-            Row(modifier = Modifier.padding(start = 40.dp)) {
-                Column {
-                    Text(viewModel.usedMemory(), modifier = Modifier.padding(8.dp))
-                    Text(viewModel.freeMemory(), modifier = Modifier.padding(8.dp))
-                }
-                Column {
-                    Text(viewModel.totalMemory(), modifier = Modifier.padding(8.dp))
-                    Text(viewModel.maxMemory(), modifier = Modifier.padding(8.dp))
-                }
-                Button(onClick = viewModel::launchGarbageCollection) {
-                    Text("Launch GC", modifier = Modifier.padding(8.dp))
+            Column {
+                Text(viewModel.jarPath(), modifier = Modifier.padding(8.dp))
+
+                Row(modifier = Modifier.padding(start = 40.dp)) {
+                    Column {
+                        Text(viewModel.usedMemory(), modifier = Modifier.padding(8.dp))
+                        Text(viewModel.freeMemory(), modifier = Modifier.padding(8.dp))
+                    }
+                    Column {
+                        Text(viewModel.totalMemory(), modifier = Modifier.padding(8.dp))
+                        Text(viewModel.maxMemory(), modifier = Modifier.padding(8.dp))
+                    }
+                    Button(onClick = viewModel::launchGarbageCollection) {
+                        Text("Launch GC", modifier = Modifier.padding(8.dp))
+                    }
                 }
             }
             Text("x", modifier = Modifier
