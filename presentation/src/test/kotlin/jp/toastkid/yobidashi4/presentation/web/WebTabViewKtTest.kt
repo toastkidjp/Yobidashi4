@@ -13,9 +13,6 @@ import androidx.compose.ui.InternalComposeUiApi
 import androidx.compose.ui.platform.registerSkikoComposeImplementation
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Window
-import androidx.compose.ui.window.rememberWindowState
 import io.mockk.MockKAnnotations
 import io.mockk.Runs
 import io.mockk.coEvery
@@ -50,6 +47,7 @@ class WebTabViewKtTest {
     @OptIn(ExperimentalTestApi::class)
     @Test
     fun webTabView() {
+        System.setProperty("testing", "true")
         runComposeUiTest {
             setContent {
                 val tabs = mutableListOf(
@@ -59,17 +57,12 @@ class WebTabViewKtTest {
 
                 val index = remember { mutableStateOf(0) }
 
-                Window(
-                    {},
-                    visible = true,
-                    state = rememberWindowState(width = 1.dp, height = 1.dp)
-                ) {
-                    WebTabView(tabs[index.value], viewModel)
+                WebTabView(tabs[index.value], viewModel)
 
-                    index.value = 1
-                }
+                index.value = 1
             }
         }
+        System.clearProperty("testing")
     }
 
 }
