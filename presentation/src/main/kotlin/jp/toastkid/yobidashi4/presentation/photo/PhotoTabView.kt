@@ -41,6 +41,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.pointer.pointerInput
@@ -59,6 +61,27 @@ import org.jetbrains.compose.resources.painterResource
 import org.koin.compose.koinInject
 import kotlin.io.path.extension
 import kotlin.io.path.name
+
+private fun resolveColorMatrix(material: ColorFilterMaterial): ColorMatrix? {
+    if (material == ColorFilterMaterial.empty()) {
+        return null
+    }
+
+    val colorMatrix = ColorMatrix(material.colorMatrix)
+    if (material.useSaturation) {
+        colorMatrix.setToSaturation(0.0f)
+    }
+    return colorMatrix
+}
+
+@Composable
+fun rememberImageColorFilter(material: ColorFilterMaterial): ColorFilter? {
+    val colorMatrix = remember(material) { resolveColorMatrix(material) }
+    if (colorMatrix == null) {
+        return null
+    }
+    return ColorFilter.colorMatrix(colorMatrix)
+}
 
 @ExcludeCoverageCalculation
 @OptIn(ExperimentalComposeUiApi::class)
@@ -88,7 +111,7 @@ fun PhotoTabView(tab: PhotoTab, viewModel: PhotoTabViewModel) {
         Image(
             viewModel.bitmap(),
             contentDescription = tab.path().name,
-            colorFilter = viewModel.colorFilter(),
+            colorFilter = rememberImageColorFilter(viewModel.colorFilter()),
             modifier = Modifier
                 .fillMaxSize()
                 .graphicsLayer {
