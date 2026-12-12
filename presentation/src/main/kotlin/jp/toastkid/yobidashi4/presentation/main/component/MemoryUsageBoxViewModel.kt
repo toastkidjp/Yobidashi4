@@ -21,17 +21,17 @@ class MemoryUsageBoxViewModel : KoinComponent {
 
     fun usedMemory() = "Used memory: ${memoryUsage.value.usedMemory()}"
 
-    private val jarPath = AtomicReference("")
+    private val jrePath = AtomicReference("")
 
     init {
         ProcessHandle.current().info().command().ifPresent(::setNewJarPath)
     }
 
     private fun setNewJarPath(newPath: String) {
-        jarPath.set("Run with: $newPath")
+        jrePath.set("Run with: $newPath")
     }
 
-    fun jarPath(): String = jarPath.get()
+    fun jarPath(): String = jrePath.get()
 
     fun clickClose() {
         viewModel.switchMemoryUsageBox()
