@@ -36,6 +36,24 @@ internal fun WebTabView(tab: WebTab) {
     WebTabView(tab, koinInject())
 }
 
+@ExcludeCoverageCalculation
+@Composable
+private fun PlatformDependComponent(
+    container: JPanel,
+    modifier: Modifier
+) {
+    if (System.getProperty("testing") == "true") {
+        return
+    }
+
+    SwingPanel(
+        factory = {
+            container
+        },
+        modifier = modifier
+    )
+}
+
 @Composable
 internal fun WebTabView(
     tab: WebTab,
@@ -46,11 +64,9 @@ internal fun WebTabView(
     val container = remember { JPanel(BorderLayout()) }
 
     Column {
-        SwingPanel(
-            factory = {
-                container
-            },
-            modifier = Modifier
+        PlatformDependComponent(
+            container,
+            Modifier
                 .fillMaxSize()
                 .weight(1f)
                 .focusRequester(viewModel.focusRequester())
