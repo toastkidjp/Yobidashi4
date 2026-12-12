@@ -95,7 +95,12 @@ private fun MainContentBox() {
 
 @Composable
 private fun MainContentBox(viewModel: MainViewModel) {
-    Box(modifier = Modifier.fillMaxWidth()) {
+    Box(modifier = Modifier.fillMaxWidth()
+        .dragAndDropTarget(
+            shouldStartDragAndDrop = { true },
+            target = DropTarget()
+        )
+    ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box {
                 ArticleListView(
@@ -116,10 +121,6 @@ private fun MainContentBox(viewModel: MainViewModel) {
 
             TabsView(
                 modifier = Modifier.fillMaxHeight().weight(1f)
-                    .dragAndDropTarget(
-                        shouldStartDragAndDrop = { true },
-                        target = DropTarget()
-                    )
             )
         }
 
