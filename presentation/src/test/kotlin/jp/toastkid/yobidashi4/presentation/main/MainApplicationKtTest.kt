@@ -88,6 +88,7 @@ class MainApplicationKtTest {
         every { mainViewModel.registerDroppedPathReceiver(any()) } just Runs
         coEvery { mainViewModel.launchDroppedPathFlow() } just Runs
         every { mainViewModel.snackbarEventFlow() } returns MutableSharedFlow()
+        every { mainViewModel.startUpNanos() } returns System.nanoTime()
         every { mainViewModel.trayState() } returns TrayState()
         every { mainViewModel.setTextManager(any()) } just Runs
         every { slideDeckReader.invoke(any()) } returns SlideDeck(mutableListOf(Slide()))
@@ -190,6 +191,12 @@ class MainApplicationKtTest {
     @OptIn(ExperimentalTestApi::class, ExperimentalFoundationApi::class)
     @Test
     fun test() {
+        launchMainApplication(false)
+    }
+
+    @Test
+    fun trainingBuild() {
+        System.setProperty("compose.aot.training-run", "true")
         launchMainApplication(false)
     }
 
