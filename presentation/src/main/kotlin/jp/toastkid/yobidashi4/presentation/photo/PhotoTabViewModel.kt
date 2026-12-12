@@ -11,8 +11,6 @@ import androidx.compose.foundation.gestures.TransformableState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEvent
@@ -61,7 +59,7 @@ class PhotoTabViewModel(
         offset.value += offsetChange
     }
 
-    private val colorFilterState = mutableStateOf<ColorFilter?>(null)
+    private val colorFilterState = mutableStateOf<ColorFilterMaterial>(ColorFilterMaterial.empty())
 
     private val alpha = mutableStateOf(0f)
 
@@ -108,43 +106,43 @@ class PhotoTabViewModel(
     private fun updateColorFilter() {
         val v = max(contrast(), 0f) + 1f * (if (reverse.value) -1 else 1)
         val o = -128 * (v - 1)
-        val colorMatrix = ColorMatrix(
+        val colorMatrix =
             floatArrayOf(
                 v, 0f, 0f, alphaSliderPosition(), o,
                 0f, v, 0f, alphaSliderPosition(), o,
                 0f, 0f, v, alphaSliderPosition(), o,
                 0f, 0f, 0f, 1f, 000f
             )
-        )
-        if (saturation.value) {
-            colorMatrix.setToSaturation(0.0f)
-        }
-        colorFilterState.value = ColorFilter.colorMatrix(colorMatrix)
+
+        colorFilterState.value =
+            ColorFilterMaterial(
+                colorMatrix,
+                colorFilterState.value.useSaturation
+            )
     }
 
     fun setSepia() {
+        val v = max(contrast(), 0f) + 1f * (if (reverse.value) -1 else 1)
+        val o = -128 * (v - 1)
         colorFilterState.value =
-            if (colorFilterState.value != null) {
-                null
+            if (colorFilterState.value != ColorFilterMaterial.empty()) {
+                ColorFilterMaterial.empty()
             } else {
-                ColorFilter.colorMatrix(
-                    ColorMatrix(
+                ColorFilterMaterial(
                         floatArrayOf(
-                            0.9f, 0f, 0f, 0f, 000f,
-                            0f, 0.7f, 0f, 0f, 000f,
-                            0f, 0f, 0.4f, 0f, 000f,
+                            0.9f, 0f, 0f, alphaSliderPosition(), o,
+                            0f, 0.7f, 0f, alphaSliderPosition(), o,
+                            0f, 0f, 0.4f, alphaSliderPosition(), o,
                             0f, 0f, 0f, 1f, 000f
-                        )
-                    )
+                        ),
+                    false
                 )
             }
     }
 
-    private val saturation = mutableStateOf(false)
-
     fun saturation() {
-        saturation.value = saturation.value.not()
-        updateColorFilter()
+        colorFilterState.value =
+            colorFilterState.value.copy(useSaturation = !colorFilterState.value.useSaturation)
     }
 
     fun offset() = IntOffset(
