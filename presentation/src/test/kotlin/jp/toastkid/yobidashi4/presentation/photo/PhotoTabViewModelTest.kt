@@ -6,6 +6,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.platform.registerSkikoComposeImplementation
 import io.mockk.MockKAnnotations
 import io.mockk.Runs
 import io.mockk.coEvery
@@ -53,6 +54,8 @@ class PhotoTabViewModelTest {
 
     @BeforeEach
     fun setUp() {
+        registerSkikoComposeImplementation()
+
         MockKAnnotations.init(this)
         val resourceAsStream = javaClass.classLoader.getResourceAsStream("icon/icon.png") ?: fail()
         every { photoStreamLoader(any()) } returns resourceAsStream
