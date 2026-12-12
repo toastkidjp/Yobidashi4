@@ -24,7 +24,11 @@ class MemoryUsageBoxViewModel : KoinComponent {
     private val jarPath = AtomicReference("")
 
     init {
-        ProcessHandle.current().info().command().ifPresent(jarPath::set)
+        ProcessHandle.current().info().command().ifPresent(::setNewJarPath)
+    }
+
+    private fun setNewJarPath(newPath: String) {
+        jarPath.set("Run with: $newPath")
     }
 
     fun jarPath(): String = jarPath.get()
