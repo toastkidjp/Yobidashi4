@@ -7,6 +7,8 @@
  */
 package jp.toastkid.yobidashi4.presentation.chat
 
+import androidx.compose.ui.InternalComposeUiApi
+import androidx.compose.ui.platform.registerSkikoComposeImplementation
 import io.mockk.MockKAnnotations
 import io.mockk.Runs
 import io.mockk.every
@@ -42,8 +44,11 @@ class MessageContentViewModelTest {
     @MockK
     private lateinit var decoder: Base64.Decoder
 
+    @OptIn(InternalComposeUiApi::class)
     @BeforeEach
     fun setUp() {
+        registerSkikoComposeImplementation()
+
         MockKAnnotations.init(this)
 
         mockkStatic(Base64::class)
