@@ -38,7 +38,7 @@ fun MemoryUsageBox() {
     ) {
         Box {
             Column {
-                Text(viewModel.jarPath(), modifier = Modifier.padding(8.dp))
+                Text(viewModel.jrePath(), modifier = Modifier.padding(8.dp))
 
                 Row(modifier = Modifier.padding(start = 40.dp)) {
                     Column {
