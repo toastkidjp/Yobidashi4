@@ -14,8 +14,10 @@ import androidx.compose.material.SnackbarData
 import androidx.compose.material.SnackbarHostState
 import androidx.compose.material.SnackbarResult
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.InternalComposeUiApi
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asSkiaBitmap
+import androidx.compose.ui.platform.registerSkikoComposeImplementation
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.TrayState
@@ -131,8 +133,11 @@ class MainViewModelImplementationTest {
     @MockK
     private lateinit var ioContextProvider: IoContextProvider
 
+    @OptIn(InternalComposeUiApi::class)
     @BeforeEach
     fun setUp() {
+        registerSkikoComposeImplementation()
+
         MockKAnnotations.init(this)
         mockkStatic(Files::class, ImageIO::class, Desktop::class)
         fakeFileSystem = FakeFileSystem()
