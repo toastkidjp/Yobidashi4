@@ -1,6 +1,10 @@
+
 import org.jetbrains.compose.desktop.application.dsl.AotMode
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
+import java.util.Locale
 
 plugins {
     kotlin("jvm") version libraries.versions.kotlin
@@ -81,6 +85,25 @@ allprojects {
                 "-Xadd-modules=jdk.incubator.vector"
             )
         }
+    }
+
+    val generateBuildInfo = tasks.register("generateBuildInfo") {
+        val dir = layout.buildDirectory.dir("generated/resources")
+        outputs.dir(dir)
+        outputs.upToDateWhen { false }
+
+        doLast {
+            val time = LocalDateTime.now()
+                .format(DateTimeFormatter.ofPattern("yyyy-MM-dd(E) HH:mm:ss").withLocale(Locale.ENGLISH))
+            dir.get().file("build-info.properties").asFile.apply {
+                parentFile.mkdirs()
+                writeText("build.timestamp=$time")
+            }
+        }
+    }
+
+    sourceSets.main {
+        resources.srcDir(generateBuildInfo)
     }
 
     tasks.test {
