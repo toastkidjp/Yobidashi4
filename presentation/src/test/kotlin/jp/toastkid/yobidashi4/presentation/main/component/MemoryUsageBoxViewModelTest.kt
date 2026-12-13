@@ -90,7 +90,7 @@ class MemoryUsageBoxViewModelTest {
 
     @Test
     fun jarPath() {
-        assertTrue(subject.jarPath().contains("java"))
+        assertTrue(subject.jrePath().contains("java"))
     }
 
 }
