@@ -31,7 +31,7 @@ class MemoryUsageBoxViewModel : KoinComponent {
         jrePath.set("Run with: $newPath")
     }
 
-    fun jarPath(): String = jrePath.get()
+    fun jrePath(): String = jrePath.get()
 
     fun clickClose() {
         viewModel.switchMemoryUsageBox()
