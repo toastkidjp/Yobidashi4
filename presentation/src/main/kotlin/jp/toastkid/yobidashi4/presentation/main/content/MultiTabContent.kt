@@ -2,7 +2,6 @@ package jp.toastkid.yobidashi4.presentation.main.content
 
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.draganddrop.dragAndDropTarget
 import androidx.compose.foundation.hoverable
@@ -52,7 +51,6 @@ fun MultiTabContent() {
     MultiTabContent(koinInject())
 }
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun MultiTabContent(viewModel: MainViewModel) {
     Column {
