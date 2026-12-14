@@ -47,7 +47,6 @@ import org.koin.compose.koinInject
 import java.nio.file.Path
 
 @ExcludeCoverageCalculation
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun MultiTabContent() {
     MultiTabContent(koinInject())
