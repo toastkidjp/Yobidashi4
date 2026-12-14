@@ -216,7 +216,7 @@ fun readCoverages(): MutableMap<String, String> {
     }
 
     val lines = file.readText().split("\n")
-    for (i in (0 until lines.size)) {
+    for (i in lines.indices) {
         val line = lines[i]
         if (line.contains("<td class=\"name\">all classes</td>")) {
             started = true
