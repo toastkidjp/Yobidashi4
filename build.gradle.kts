@@ -75,7 +75,7 @@ allprojects {
             "--add-exports", "jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED"))
     }
 
-    tasks.withType<KotlinCompile>() {
+    tasks.withType<KotlinCompile> {
 
         kotlin {
             compilerOptions.jvmTarget.set(JvmTarget.JVM_25)
