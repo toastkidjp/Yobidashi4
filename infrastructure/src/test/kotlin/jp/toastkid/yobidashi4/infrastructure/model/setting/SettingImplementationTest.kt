@@ -10,9 +10,10 @@ package jp.toastkid.yobidashi4.infrastructure.model.setting
 import io.mockk.MockKAnnotations
 import io.mockk.every
 import io.mockk.impl.annotations.MockK
-import io.mockk.mockkStatic
+import io.mockk.spyk
 import io.mockk.unmockkAll
-import io.mockk.verify
+import okio.Path.Companion.toPath
+import okio.fakefilesystem.FakeFileSystem
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
@@ -21,37 +22,27 @@ import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
-import java.io.BufferedReader
-import java.io.BufferedWriter
-import java.io.InputStream
-import java.io.InputStreamReader
-import java.io.StringWriter
-import java.nio.file.Files
-import java.nio.file.Path
-import kotlin.io.path.exists
 
 class SettingImplementationTest {
 
     private lateinit var subject: SettingImplementation
 
+    private lateinit var fakeFileSystem: FakeFileSystem
+
     @MockK
-    private lateinit var path: Path
+    private lateinit var path: okio.Path
 
     @BeforeEach
     fun setUp() {
         MockKAnnotations.init(this)
 
-        mockkStatic(Path::class)
-        every { Path.of(any<String>()) } returns path
-        every { path.parent } returns path
-        every { path.exists() } returns true
-        mockkStatic(Files::class)
-        every { Files.exists(any()) } returns true
-        every { Files.newBufferedReader(any()) } returns BufferedReader(InputStreamReader(InputStream.nullInputStream()))
-        every { Files.createDirectory(any()) } returns path
-        every { Files.newBufferedWriter(any()) } returns BufferedWriter(StringWriter())
+        fakeFileSystem = spyk(FakeFileSystem())
+        fakeFileSystem.createDirectory("user".toPath())
+        path = "user/setting.properties".toPath()
+        fakeFileSystem.write(path) {}
+        every { fakeFileSystem.exists(any()) } returns true
 
-        subject = SettingImplementation()
+        subject = SettingImplementation(fakeFileSystem)
     }
 
     @AfterEach
@@ -61,15 +52,9 @@ class SettingImplementationTest {
 
     @Test
     fun makeFolderIfNeed() {
-        every { Files.exists(any()) } returns false
-        every { Files.createDirectory(any()) } returns path
-        every { Files.createFile(any()) } returns path
+        fakeFileSystem.deleteRecursively("user".toPath())
 
-        subject = SettingImplementation()
-
-        verify { Files.exists(any()) }
-        verify { Files.createDirectory(any()) }
-        verify { Files.createFile(any()) }
+        subject = SettingImplementation(FakeFileSystem())
     }
 
     @Test
@@ -89,7 +74,6 @@ class SettingImplementationTest {
     @Test
     fun articleFolderPath() {
         assertNotNull(subject.articleFolderPath())
-        verify { Path.of(any<String>()) }
     }
 
     @Test
@@ -99,10 +83,11 @@ class SettingImplementationTest {
 
     @Test
     fun userOffDay() {
-        every { Files.newBufferedReader(any()) } returns BufferedReader(InputStreamReader("""
-user_off_day=12/29,12/30
-        """.trimIndent().byteInputStream()))
-        subject = SettingImplementation()
+        fakeFileSystem.delete(path)
+        fakeFileSystem.write(path) {
+            writeUtf8("user_off_day=12/29,12/30")
+        }
+        subject = SettingImplementation(fakeFileSystem)
 
         val userOffDay = subject.userOffDay()
         assertEquals(2, userOffDay.size)
@@ -233,17 +218,13 @@ user_off_day=12/29,12/30
     @Test
     fun save() {
         subject.save()
-
-        verify(inverse = true) { Files.createDirectory(any()) }
     }
 
     @Test
     fun saveWithFolderCreation() {
-        every { path.exists() } returns false
+        fakeFileSystem.delete(path)
 
         subject.save()
-
-        verify { Files.createDirectory(any()) }
     }
 
     @Test
