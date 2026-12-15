@@ -27,9 +27,7 @@ class FullTextSearch(private val searcherManager: SearcherManager) : Closeable {
     fun search(searchQueryInput: String): TopDocs? {
         searcherManager.maybeRefresh()
 
-        val sanitized =
-            if (searchQueryInput.startsWith("?") || searchQueryInput.startsWith("*")) "\\$searchQueryInput"
-            else searchQueryInput
+        val sanitized = sanitize(searchQueryInput)
 
         val searcher = searcherManager.acquire()
         return try {
@@ -37,6 +35,13 @@ class FullTextSearch(private val searcherManager: SearcherManager) : Closeable {
         } finally {
             searcherManager.release(searcher)
         }
+    }
+
+    private fun sanitize(searchQueryInput: String): String {
+        val sanitized =
+            if (searchQueryInput.startsWith("?") || searchQueryInput.startsWith("*")) "\\$searchQueryInput"
+            else searchQueryInput
+        return sanitized
     }
 
     @Throws(IOException::class)
