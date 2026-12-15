@@ -31,8 +31,8 @@ dependencies {
 
     implementation(libraries.zxing)
 
-    implementation("org.apache.lucene:lucene-core:10.0.0")
-    implementation("org.apache.lucene:lucene-queryparser:10.0.0") {
+    implementation("org.apache.lucene:lucene-core:10.6.1")
+    implementation("org.apache.lucene:lucene-queryparser:10.6.1") {
         exclude("org.apache.lucene", "lucene-sandbox")
     }
 
