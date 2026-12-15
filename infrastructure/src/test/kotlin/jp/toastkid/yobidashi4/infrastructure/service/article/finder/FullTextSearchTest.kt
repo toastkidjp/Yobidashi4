@@ -7,32 +7,35 @@
  */
 package jp.toastkid.yobidashi4.infrastructure.service.article.finder
 
-import io.mockk.Runs
 import io.mockk.every
-import io.mockk.just
 import io.mockk.mockk
 import io.mockk.mockkStatic
+import io.mockk.unmockkAll
 import io.mockk.verify
+import org.apache.lucene.analysis.standard.StandardAnalyzer
 import org.apache.lucene.document.Document
 import org.apache.lucene.document.Field
 import org.apache.lucene.document.StringField
 import org.apache.lucene.document.TextField
-import org.apache.lucene.index.CompositeReaderContext
 import org.apache.lucene.index.DirectoryReader
+import org.apache.lucene.index.IndexWriter
+import org.apache.lucene.index.IndexWriterConfig
 import org.apache.lucene.search.IndexSearcher
 import org.apache.lucene.search.Query
 import org.apache.lucene.search.ScoreDoc
 import org.apache.lucene.search.SearcherManager
 import org.apache.lucene.search.TopDocs
 import org.apache.lucene.search.TotalHits
-import org.apache.lucene.store.ChecksumIndexInput
+import org.apache.lucene.store.ByteBuffersDirectory
 import org.apache.lucene.store.FSDirectory
+import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.CsvSource
+import java.nio.file.Files
 
 class FullTextSearchTest {
 
@@ -50,6 +53,11 @@ class FullTextSearchTest {
         every { searcherManager.acquire() } returns indexSearcher
 
         fullTextSearch = FullTextSearch(searcherManager)
+    }
+
+    @AfterEach
+    fun tearDown() {
+        unmockkAll()
     }
 
     @ParameterizedTest
@@ -104,29 +112,35 @@ class FullTextSearchTest {
 
     @Test
     fun testMake() {
+        val tempDir = Files.createTempDirectory("lucene-test")
+
+        val config = IndexWriterConfig(StandardAnalyzer())
+        FSDirectory.open(tempDir).use { realDir ->
+            IndexWriter(realDir, config).use { writer ->
+                val doc = Document()
+                doc.add(TextField("content", "test", Field.Store.YES))
+                writer.addDocument(doc)
+            }
+        }
+
         mockkStatic(FSDirectory::class, DirectoryReader::class)
+
         val fsDirectory = mockk<FSDirectory>()
-        every { FSDirectory.open(any()) } returns fsDirectory
-        every { fsDirectory.listAll() } returns arrayOf("segments_0")
-        every { fsDirectory.obtainLock(any()) } returns mockk()
-        every { fsDirectory.pendingDeletions } returns emptySet()
-        val checksumIndexInput = mockk<ChecksumIndexInput>()
-        every { fsDirectory.openChecksumInput(any()) } returns checksumIndexInput
-        every { checksumIndexInput.readByte() } returns 1
-        val directoryReader = mockk<DirectoryReader>()
-        every { DirectoryReader.open(any<FSDirectory>()) } returns directoryReader
-        val compositeReaderContext = mockk<CompositeReaderContext>()
-        every { compositeReaderContext.reader() } returns directoryReader
-        every { compositeReaderContext.leaves() } returns emptyList()
-        every { directoryReader.context } returns compositeReaderContext
-        every { directoryReader.decRef() } just Runs
-        val field = compositeReaderContext.javaClass.superclass.getDeclaredField("isTopLevel")
-        field.isAccessible = true
-        field.set(compositeReaderContext, true)
+        every { FSDirectory.open(any<java.nio.file.Path>()) } returns fsDirectory
+        every { FSDirectory.open(any<java.nio.file.Path>(), any()) } returns fsDirectory
 
-        FullTextSearch.make(mockk())
+        val directory = ByteBuffersDirectory()
+        val writer = IndexWriter(directory, IndexWriterConfig())
+        writer.addDocument(Document())
+        writer.commit()
+        writer.close()
 
-        verify { FSDirectory.open(any()) }
+        val directoryReader = DirectoryReader.open(directory)
+        every { DirectoryReader.open(any<org.apache.lucene.store.Directory>()) } returns directoryReader
+
+        FullTextSearch.make(tempDir)
+
+        verify { FSDirectory.open(tempDir) }
     }
 
 }
