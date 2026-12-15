@@ -9,6 +9,9 @@ package jp.toastkid.yobidashi4.infrastructure.model.setting
 
 import jp.toastkid.yobidashi4.domain.model.setting.Setting
 import jp.toastkid.yobidashi4.presentation.editor.setting.ColorDecoderService
+import okio.FileSystem
+import okio.Path.Companion.toOkioPath
+import okio.buffer
 import org.koin.core.annotation.Single
 import java.awt.Color
 import java.nio.file.Files
@@ -17,20 +20,25 @@ import java.util.Properties
 import kotlin.io.path.exists
 
 @Single
-class SettingImplementation : Setting {
+class SettingImplementation(private val fileSystem: FileSystem) : Setting {
 
     private val properties = Properties()
 
     init {
-        val path = Path.of(PATH)
-        if (Files.exists(path.parent).not()) {
-            Files.createDirectories(path.parent)
-        }
-        if (Files.exists(path).not()) {
-            Files.createFile(path)
+        val path = Path.of(PATH).toOkioPath()
+        val parent = path.parent
+        if (parent != null) {
+            if (fileSystem.exists(parent).not()) {
+                fileSystem.createDirectories(parent)
+            }
+            if (fileSystem.exists(path).not()) {
+                fileSystem.write(path) {}
+            }
         }
 
-        properties.load(Files.newBufferedReader(path))
+        fileSystem.source(path).buffer().inputStream().use {
+            properties.load(it)
+        }
     }
 
     override fun darkMode(): Boolean {
