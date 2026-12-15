@@ -414,6 +414,7 @@ fun FrameWindowScope.MainMenu(
 
             Item(
                 "Narrow window",
+                shortcut = KeyShortcut(key = Key.N, alt = true, ctrl = true),
                 icon = painterResource(Res.drawable.ic_narrow_window),
                 onClick = viewModel::toggleNarrowWindow
             )
