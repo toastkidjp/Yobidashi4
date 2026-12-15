@@ -38,8 +38,9 @@ class FullTextSearch(private val searcherManager: SearcherManager) : Closeable {
     }
 
     private fun sanitize(searchQueryInput: String): String {
-        return if (searchQueryInput.startsWith("?") || searchQueryInput.startsWith("*")) "\\$searchQueryInput"
-        else searchQueryInput
+        val shouldEscape = (searchQueryInput.startsWith("?")
+                || searchQueryInput.startsWith("*"))
+        return if (shouldEscape) "\\$searchQueryInput" else searchQueryInput
     }
 
     @Throws(IOException::class)
