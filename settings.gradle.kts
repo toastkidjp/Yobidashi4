@@ -30,6 +30,7 @@ dependencyResolutionManagement {
             version("kover", "0.9.11")
             version("kotlin", "2.5.0")
             version("ksp", "2.3.9")
+            version("lucene", "10.6.1")
         }
 
         create("testLibraries") {
