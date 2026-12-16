@@ -15,7 +15,6 @@ import jp.toastkid.yobidashi4.domain.model.setting.Setting
 import jp.toastkid.yobidashi4.infrastructure.di.DependencyInjectionContainer
 import jp.toastkid.yobidashi4.infrastructure.service.article.TodayArticleGeneratorImplementation
 import jp.toastkid.yobidashi4.infrastructure.service.article.finder.AsynchronousArticleIndexerServiceImplementation
-import jp.toastkid.yobidashi4.infrastructure.service.main.AppCloserThreadFactory
 import jp.toastkid.yobidashi4.presentation.main.launchMainApplication
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.BeforeEach
@@ -46,16 +45,12 @@ class MainTest {
         every { DependencyInjectionContainer.start() } just Runs
         mockkConstructor(
             TodayArticleGeneratorImplementation::class,
-            AppCloserThreadFactory::class,
             AsynchronousArticleIndexerServiceImplementation::class
         )
         every { anyConstructed<TodayArticleGeneratorImplementation>().invoke() } just Runs
-        every { anyConstructed<AppCloserThreadFactory>().invoke() } returns mockk()
         every { anyConstructed<AsynchronousArticleIndexerServiceImplementation>().invoke() } just Runs
         mockkStatic("jp.toastkid.yobidashi4.presentation.main.MainApplicationKt")
         every { launchMainApplication() } just Runs
-        mockkStatic(Runtime::class)
-        every { Runtime.getRuntime().addShutdownHook(any()) } just Runs
     }
 
     @AfterEach
@@ -70,8 +65,6 @@ class MainTest {
 
         verify { DependencyInjectionContainer.start() }
         verify { launchMainApplication() }
-        verify { Runtime.getRuntime().addShutdownHook(any()) }
-        verify { anyConstructed<AppCloserThreadFactory>().invoke() }
         verify { anyConstructed<AsynchronousArticleIndexerServiceImplementation>().invoke() }
     }
 
