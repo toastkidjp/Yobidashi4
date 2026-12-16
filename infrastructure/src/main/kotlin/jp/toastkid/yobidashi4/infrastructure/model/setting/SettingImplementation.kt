@@ -36,9 +36,7 @@ class SettingImplementation(private val fileSystem: FileSystem) : Setting {
             }
         }
 
-        fileSystem.source(path).buffer().inputStream().use {
-            properties.load(it)
-        }
+        fileSystem.source(path).buffer().inputStream().use(properties::load)
     }
 
     override fun darkMode(): Boolean {
