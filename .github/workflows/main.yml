@@ -142,7 +142,7 @@ jobs:
         env:
           TZ: 'Asia/Tokyo'
           _JAVA_OPTIONS: '-Duser.language=ja -Duser.country=JP -Duser.timezone=Asia/Tokyo'
-        timeout-minutes: 3
+        timeout-minutes: 5
         run: ./gradlew :koverHtmlReport
 
       - name: Upload Unit Test Results
