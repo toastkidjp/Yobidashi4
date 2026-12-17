@@ -215,7 +215,7 @@ jobs:
           java-version: '25'
 
       - name: Build Package
-        timeout-minutes: 6
+        timeout-minutes: 10
         run: "./gradlew packageReleaseDistributionForCurrentOS"
         env:
           _JAVA_OPTIONS: '-Duser.language=ja -Duser.country=JP'
