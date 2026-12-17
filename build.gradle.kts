@@ -124,6 +124,8 @@ allprojects {
 }
 
 kover {
+    useJacoco("0.8.14")
+
     reports {
         total {
             // common filters for all reports of all variants
