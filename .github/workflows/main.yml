@@ -230,7 +230,7 @@ jobs:
             main-release
 
       - name: Upload artifact to release
-        timeout-minutes: 1
+        timeout-minutes: 2
         if: ${{ success() }}
         env:
           GH_TOKEN: ${{ github.token }}
