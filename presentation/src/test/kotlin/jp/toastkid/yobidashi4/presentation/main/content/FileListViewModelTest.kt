@@ -199,7 +199,7 @@ class FileListViewModelTest {
     @Test
     fun onDirectionUpKeyEvent() {
         val consumed = subject.onKeyEvent(
-            androidx.compose.ui.input.key.KeyEvent(Key.DirectionUp, KeyEventType.KeyDown)
+            KeyEvent(Key.DirectionUp, KeyEventType.KeyDown)
         )
 
         assertTrue(consumed)
