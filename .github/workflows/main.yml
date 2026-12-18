@@ -131,19 +131,12 @@ jobs:
           java-version: '25'
           cache: gradle
 
-      - name: Run Tests ONLY
-        env:
-          TZ: 'Asia/Tokyo'
-          _JAVA_OPTIONS: '-Duser.language=ja -Duser.country=JP -Duser.timezone=Asia/Tokyo'
-        timeout-minutes: 14
-        run: ./gradlew test --info # --info をつけて詳細ログを出す
-
       - name: kover
         env:
           TZ: 'Asia/Tokyo'
           _JAVA_OPTIONS: '-Duser.language=ja -Duser.country=JP -Duser.timezone=Asia/Tokyo'
-        timeout-minutes: 5
-        run: ./gradlew :koverHtmlReport --info --scan
+        timeout-minutes: 15
+        run: ./gradlew :koverHtmlReport
 
       - name: Upload Unit Test Results
         if: ${{ always() }}
