@@ -43,7 +43,7 @@ class KeyEventConsumer(
                 useCase.toOrderedList()
             }
             it.isCtrlPressed && it.key == Key.Zero -> {
-                return useCase.toTaskList()
+                useCase.toTaskList()
             }
             it.isCtrlPressed && it.key == Key.Four -> {
                 return useCase.moveToLineStart()
