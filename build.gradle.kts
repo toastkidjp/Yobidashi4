@@ -193,11 +193,6 @@ compose.desktop {
     }
 }
 
-/*TODO
-tasks.withType<KotlinCompile>().configureEach {
-    kotlinOptions.freeCompilerArgs += "-Xopt-in=kotlin.RequiresOptIn"
-}*/
-
 fun readCoverages(): MutableMap<String, String> {
     val keys = arrayOf("Class", "Method", "Branch", "Line", "Instruction")
     val map = mutableMapOf<String, String>()
