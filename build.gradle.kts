@@ -210,11 +210,9 @@ fun readCoverages(): MutableMap<String, String> {
 
     val html = file.readText()
 
-    // "all classes" ‚Ì‚ ‚é <tr> ... </tr> ‚ğ’Šo
     val rowRegex = Regex("""<td class="name">all classes</td>(.*?)</tr>""", RegexOption.DOT_MATCHES_ALL)
     val rowMatch = rowRegex.find(html) ?: return map
 
-    // ‚»‚Ìs“à‚Ì <td class="coverageStat"> ... </td> ‚ğ‚·‚×‚Ä’Šo
     val cellRegex = Regex("""<td class="coverageStat">(.*?)</td>""", RegexOption.DOT_MATCHES_ALL)
     val cells = cellRegex.findAll(rowMatch.groupValues[1]).map { it.groupValues[1] }.toList()
 
