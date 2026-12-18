@@ -199,43 +199,35 @@ tasks.withType<KotlinCompile>().configureEach {
 }*/
 
 fun readCoverages(): MutableMap<String, String> {
-    var started = false
-    val keys = arrayOf(
-        "Class",
-        "Method",
-        "Branch",
-        "Line",
-        "Instruction"
-    );
+    val keys = arrayOf("Class", "Method", "Branch", "Line", "Instruction")
     val map = mutableMapOf<String, String>()
-    val buffer = StringBuffer()
 
-    val file = File("build/reports/kover/html/index.html")
-    if (file.exists().not()) {
+    val file = File("${System.getProperty("user.dir")}/build/reports/kover/html/index.html")
+    if (!file.exists()) {
+        println("File not exists.")
         return map
     }
 
-    val lines = file.readText().split("\n")
-    for (i in lines.indices) {
-        val line = lines[i]
-        if (line.contains("<td class=\"name\">all classes</td>")) {
-            started = true
-        }
-        if (!started) {
-            continue
-        }
-        if (line.contains("<span class=\"percent\">")) {
-            buffer.append(lines[i + 1].trim())
-            continue
-        }
-        if (line.contains("<span class=\"absValue\">")) {
-            buffer.append(" ").append(lines[i + 1].trim())
-            map.put(keys.get(map.size), buffer.toString())
-            buffer.setLength(0);
-            continue
-        }
-        if (line.contains("</table>")) {
-            break
+    val html = file.readText()
+
+    // "all classes" ÇÃÇ†ÇÈ <tr> ... </tr> Çíäèo
+    val rowRegex = Regex("""<td class="name">all classes</td>(.*?)</tr>""", RegexOption.DOT_MATCHES_ALL)
+    val rowMatch = rowRegex.find(html) ?: return map
+
+    // ÇªÇÃçsì‡ÇÃ <td class="coverageStat"> ... </td> ÇÇ∑Ç◊Çƒíäèo
+    val cellRegex = Regex("""<td class="coverageStat">(.*?)</td>""", RegexOption.DOT_MATCHES_ALL)
+    val cells = cellRegex.findAll(rowMatch.groupValues[1]).map { it.groupValues[1] }.toList()
+
+    val percentRegex = Regex("""<span class="percent">\s*(.*?)\s*</span>""")
+    val absValueRegex = Regex("""<span class="absValue">\s*(.*?)\s*</span>""")
+
+    for (i in cells.indices) {
+        if (i >= keys.size) break
+        val cell = cells[i]
+        val percent = percentRegex.find(cell)?.groupValues?.get(1) ?: ""
+        val absValue = absValueRegex.find(cell)?.groupValues?.get(1) ?: ""
+        if (percent.isNotEmpty() && absValue.isNotEmpty()) {
+            map[keys[i]] = "$percent $absValue"
         }
     }
     return map
