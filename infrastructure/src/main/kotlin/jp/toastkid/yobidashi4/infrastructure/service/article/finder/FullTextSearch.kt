@@ -9,6 +9,8 @@ package jp.toastkid.yobidashi4.infrastructure.service.article.finder
 
 import org.apache.lucene.analysis.standard.StandardAnalyzer
 import org.apache.lucene.document.Document
+import org.apache.lucene.index.IndexFormatTooOldException
+import org.apache.lucene.index.IndexNotFoundException
 import org.apache.lucene.queryparser.classic.QueryParser
 import org.apache.lucene.search.ScoreDoc
 import org.apache.lucene.search.SearcherManager
@@ -18,6 +20,8 @@ import java.io.Closeable
 import java.io.IOException
 import java.nio.file.Path
 import java.text.ParseException
+import kotlin.io.path.ExperimentalPathApi
+import kotlin.io.path.deleteRecursively
 
 class FullTextSearch(private val searcherManager: SearcherManager) : Closeable {
 
@@ -58,10 +62,25 @@ class FullTextSearch(private val searcherManager: SearcherManager) : Closeable {
     }
 
     companion object {
+        @OptIn(ExperimentalPathApi::class)
         fun make(indexDirectoryPath: Path): FullTextSearch {
             val directory = FSDirectory.open(indexDirectoryPath)
             // Directory から SearcherManager を作成
-            val manager = SearcherManager(directory, null)
+            val manager = try {
+                SearcherManager(directory, null)
+            } catch (_: IndexFormatTooOldException) {
+                directory.close()
+
+                Path.of("temporary/finder/index").deleteRecursively()
+
+                SearcherManager(directory, null)
+            } catch (_: IndexNotFoundException) {
+                directory.close()
+
+                Path.of("temporary/finder/index").deleteRecursively()
+
+                SearcherManager(directory, null)
+            }
             return FullTextSearch(manager)
         }
     }
