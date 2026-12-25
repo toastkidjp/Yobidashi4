@@ -12,6 +12,7 @@ import org.apache.lucene.document.Document
 import org.apache.lucene.document.Field
 import org.apache.lucene.document.StringField
 import org.apache.lucene.document.TextField
+import org.apache.lucene.index.IndexFormatTooOldException
 import org.apache.lucene.index.IndexWriter
 import org.apache.lucene.index.IndexWriterConfig
 import org.apache.lucene.index.Term
@@ -20,6 +21,9 @@ import org.apache.lucene.store.FSDirectory
 import java.io.IOException
 import java.nio.file.Files
 import java.nio.file.Path
+import kotlin.io.path.ExperimentalPathApi
+import kotlin.io.path.deleteRecursively
+import kotlin.io.path.name
 import kotlin.io.path.nameWithoutExtension
 import kotlin.io.path.pathString
 
@@ -27,7 +31,16 @@ class FullTextSearchIndexer(private val indexDirectoryPath: Path) {
 
     private val directory: Directory = FSDirectory.open(indexDirectoryPath)
 
-    private val writer = IndexWriter(directory, IndexWriterConfig(StandardAnalyzer()))
+    @OptIn(ExperimentalPathApi::class)
+    private val writer = try {
+        IndexWriter(directory, IndexWriterConfig(StandardAnalyzer()))
+    } catch (_: IndexFormatTooOldException) {
+        directory.close()
+
+        Path.of("temporary/finder/index").deleteRecursively()
+
+        IndexWriter(FSDirectory.open(indexDirectoryPath), IndexWriterConfig(StandardAnalyzer()))
+    }
 
     @Throws(IOException::class)
     private fun getDocument(path: Path): Document {
