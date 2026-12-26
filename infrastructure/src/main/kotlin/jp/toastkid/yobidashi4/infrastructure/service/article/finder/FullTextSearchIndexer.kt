@@ -21,6 +21,7 @@ import org.apache.lucene.store.FSDirectory
 import java.io.IOException
 import java.nio.file.Files
 import java.nio.file.Path
+import java.util.concurrent.atomic.AtomicReference
 import kotlin.io.path.ExperimentalPathApi
 import kotlin.io.path.deleteRecursively
 import kotlin.io.path.nameWithoutExtension
@@ -28,17 +29,23 @@ import kotlin.io.path.pathString
 
 class FullTextSearchIndexer(private val indexDirectoryPath: Path) {
 
-    private val directory: Directory = FSDirectory.open(indexDirectoryPath)
 
     @OptIn(ExperimentalPathApi::class)
-    private val writer = try {
-        IndexWriter(directory, IndexWriterConfig(StandardAnalyzer()))
-    } catch (_: IndexFormatTooOldException) {
-        directory.close()
+    private val writer by lazy {
+        val directoryReference: AtomicReference<Directory> = AtomicReference()
+        try {
+            val directory: Directory = FSDirectory.open(indexDirectoryPath)
+            directoryReference.set(directory)
 
-        Path.of("temporary/finder/index").deleteRecursively()
+            IndexWriter(directory, IndexWriterConfig(StandardAnalyzer()))
+        } catch (_: IndexFormatTooOldException) {
+            directoryReference.get()?.close()
 
-        IndexWriter(FSDirectory.open(indexDirectoryPath), IndexWriterConfig(StandardAnalyzer()))
+            Path.of("temporary/finder/index").deleteRecursively()
+
+            val d = FSDirectory.open(indexDirectoryPath)
+            IndexWriter(d, IndexWriterConfig(StandardAnalyzer()))
+        }
     }
 
     @Throws(IOException::class)
