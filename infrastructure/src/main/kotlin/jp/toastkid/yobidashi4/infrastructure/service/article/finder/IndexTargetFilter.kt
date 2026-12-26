@@ -26,12 +26,17 @@ class IndexTargetFilter(private val indexDirectoryPath: Path) {
                 && lastModifiedMs(it) > lastIndexed
     }
 
-    private fun calculateLastUpdated() =
-        Files.list(indexDirectoryPath)
+    private fun calculateLastUpdated(): Long {
+        if (Files.exists(indexDirectoryPath).not()) {
+            return 0L
+        }
+
+        return Files.list(indexDirectoryPath)
             .filter { it.nameWithoutExtension.startsWith("segments_") }
             .map(this::lastModifiedMs)
             .max(Comparator.naturalOrder())
             .orElseGet { 0L }
+    }
 
     private fun lastModifiedMs(paths: Path): Long = try {
         Files.getLastModifiedTime(paths).toMillis()
