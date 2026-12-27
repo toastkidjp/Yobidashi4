@@ -21,7 +21,6 @@ import java.io.IOException
 import java.nio.file.Path
 import java.text.ParseException
 import kotlin.io.path.ExperimentalPathApi
-import kotlin.io.path.deleteRecursively
 
 class FullTextSearch(private val searcherManager: SearcherManager) : Closeable {
 
@@ -71,13 +70,13 @@ class FullTextSearch(private val searcherManager: SearcherManager) : Closeable {
             } catch (_: IndexFormatTooOldException) {
                 directory.close()
 
-                Path.of("temporary/finder/index").deleteRecursively()
+                FinderIndexFolder.deleteRecursively()
 
                 SearcherManager(directory, null)
             } catch (_: IndexNotFoundException) {
                 directory.close()
 
-                Path.of("temporary/finder/index").deleteRecursively()
+                FinderIndexFolder.deleteRecursively()
 
                 SearcherManager(directory, null)
             }
