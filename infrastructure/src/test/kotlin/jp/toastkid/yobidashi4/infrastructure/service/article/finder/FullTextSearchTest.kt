@@ -7,8 +7,11 @@
  */
 package jp.toastkid.yobidashi4.infrastructure.service.article.finder
 
+import io.mockk.Runs
 import io.mockk.every
+import io.mockk.just
 import io.mockk.mockk
+import io.mockk.mockkObject
 import io.mockk.mockkStatic
 import io.mockk.unmockkAll
 import io.mockk.verify
@@ -18,6 +21,7 @@ import org.apache.lucene.document.Field
 import org.apache.lucene.document.StringField
 import org.apache.lucene.document.TextField
 import org.apache.lucene.index.DirectoryReader
+import org.apache.lucene.index.IndexFormatTooOldException
 import org.apache.lucene.index.IndexWriter
 import org.apache.lucene.index.IndexWriterConfig
 import org.apache.lucene.search.IndexSearcher
@@ -141,6 +145,49 @@ class FullTextSearchTest {
         FullTextSearch.make(tempDir)
 
         verify { FSDirectory.open(tempDir) }
+    }
+
+    @Test
+    fun testMakeWithExceptionCase() {
+        val tempDir = Files.createTempDirectory("lucene-test")
+
+        val config = IndexWriterConfig(StandardAnalyzer())
+        FSDirectory.open(tempDir).use { realDir ->
+            IndexWriter(realDir, config).use { writer ->
+                val doc = Document()
+                doc.add(TextField("content", "test", Field.Store.YES))
+                writer.addDocument(doc)
+            }
+        }
+
+        mockkStatic(FSDirectory::class, DirectoryReader::class)
+        mockkObject(FinderIndexFolder)
+        every { FinderIndexFolder.deleteRecursively() } just Runs
+
+        //val fsDirectory = mockk<FSDirectory>()
+        val exception = IndexFormatTooOldException("test", 9, 1, 8)
+        val fsDirectory = mockk<FSDirectory>()
+        every { FSDirectory.open(any<java.nio.file.Path>()) } returns fsDirectory
+        every { FSDirectory.open(any<java.nio.file.Path>(), any()) } returns fsDirectory
+        every { fsDirectory.close() } just Runs
+
+        val directory = ByteBuffersDirectory()
+        val writer = IndexWriter(directory, IndexWriterConfig())
+        writer.addDocument(Document())
+        writer.commit()
+        writer.close()
+
+        every { DirectoryReader.open(any<org.apache.lucene.store.Directory>()) } throws exception
+
+        try {
+            FullTextSearch.make(tempDir)
+        } catch (_: Exception) {
+            // No-op
+        }
+
+        verify { FSDirectory.open(tempDir) }
+        verify { fsDirectory.close() }
+        verify { FinderIndexFolder.deleteRecursively() }
     }
 
 }
