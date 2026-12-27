@@ -11,7 +11,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.InternalComposeUiApi
 import androidx.compose.ui.platform.registerSkikoComposeImplementation
-import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
 import io.mockk.MockKAnnotations
 import io.mockk.Runs
@@ -44,7 +43,6 @@ class WebTabViewKtTest {
         unmockkAll()
     }
 
-    @OptIn(ExperimentalTestApi::class)
     @Test
     fun webTabView() {
         System.setProperty("testing", "true")
