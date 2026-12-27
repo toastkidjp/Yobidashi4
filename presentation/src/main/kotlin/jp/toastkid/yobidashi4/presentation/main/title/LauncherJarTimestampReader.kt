@@ -12,7 +12,7 @@ class LauncherJarTimestampReader {
             }
     }
 
-    operator fun invoke(resource: String = System.getProperty("java.class.path")): String? {
+    operator fun invoke(): String? {
         return timestamp
     }
 
