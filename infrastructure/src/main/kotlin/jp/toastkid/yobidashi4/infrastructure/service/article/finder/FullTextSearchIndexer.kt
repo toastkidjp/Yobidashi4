@@ -18,11 +18,13 @@ import org.apache.lucene.index.IndexWriterConfig
 import org.apache.lucene.index.Term
 import org.apache.lucene.store.Directory
 import org.apache.lucene.store.FSDirectory
+import org.slf4j.LoggerFactory
 import java.io.IOException
 import java.nio.file.Files
 import java.nio.file.Path
 import java.util.concurrent.atomic.AtomicReference
 import kotlin.io.path.ExperimentalPathApi
+import kotlin.io.path.name
 import kotlin.io.path.nameWithoutExtension
 import kotlin.io.path.pathString
 
@@ -48,20 +50,30 @@ class FullTextSearchIndexer(private val indexDirectoryPath: Path) {
     }
 
     @Throws(IOException::class)
-    private fun getDocument(path: Path): Document {
+    private fun getDocument(path: Path): Result<Document> {
         val document = Document()
-        val contentField = TextField("content", Files.readString(path), Field.Store.YES)
+        val readString = try {
+            Files.readString(path)
+        } catch (e: IOException) {
+            return Result.failure(e)
+        }
+        val contentField = TextField("content", readString, Field.Store.YES)
         val fileNameField = StringField("name", path.nameWithoutExtension, Field.Store.YES)
         val filePathField = StringField("path", path.pathString, Field.Store.YES)
         document.add(contentField)
         document.add(fileNameField)
         document.add(filePathField)
-        return document
+        return Result.success(document)
     }
 
     @Throws(IOException::class)
     private fun indexFile(path: Path) {
-        writer.updateDocument(Term("path", path.pathString), getDocument(path))
+        val result = getDocument(path)
+        if (result.isFailure) {
+            LoggerFactory.getLogger(javaClass).warn("Failure on ${path.name}", result.exceptionOrNull())
+            return
+        }
+        writer.updateDocument(Term("path", path.pathString), result.getOrNull())
     }
 
     @Throws(IOException::class)
