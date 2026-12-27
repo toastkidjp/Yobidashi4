@@ -15,7 +15,7 @@ object FinderIndexFolder {
 
     private val path = Path.of("temporary/finder/index")
 
-    fun path() = path
+    fun path(): Path = path
 
     @OptIn(ExperimentalPathApi::class)
     fun deleteRecursively() {
