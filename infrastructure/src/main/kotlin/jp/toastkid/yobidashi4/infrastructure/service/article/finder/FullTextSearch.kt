@@ -20,7 +20,6 @@ import java.io.Closeable
 import java.io.IOException
 import java.nio.file.Path
 import java.text.ParseException
-import kotlin.io.path.ExperimentalPathApi
 
 class FullTextSearch(private val searcherManager: SearcherManager) : Closeable {
 
@@ -61,7 +60,7 @@ class FullTextSearch(private val searcherManager: SearcherManager) : Closeable {
     }
 
     companion object {
-        @OptIn(ExperimentalPathApi::class)
+
         fun make(indexDirectoryPath: Path): FullTextSearch {
             val directory = FSDirectory.open(indexDirectoryPath)
             // Directory から SearcherManager を作成
