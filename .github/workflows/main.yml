@@ -189,7 +189,7 @@ jobs:
           path: artifacts
 
 
-  build-exe:
+  build-native-distributions:
     needs: release
     strategy:
       matrix:
