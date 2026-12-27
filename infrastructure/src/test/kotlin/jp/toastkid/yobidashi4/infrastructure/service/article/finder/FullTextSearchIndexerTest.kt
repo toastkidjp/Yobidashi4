@@ -73,6 +73,15 @@ class FullTextSearchIndexerTest {
     }
 
     @Test
+    fun createIndexWithThrowingException() {
+        every { Files.readString(any()) } throws IOException()
+
+        subject.createIndex(mockk())
+
+        verify(inverse = true) { anyConstructed<IndexWriter>().updateDocument(any(), any()) }
+    }
+
+    @Test
     fun filterOut() {
         every { anyConstructed<IndexTargetFilter>().invoke(any()) } returns false
 
