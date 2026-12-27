@@ -22,6 +22,7 @@ import org.apache.lucene.document.StringField
 import org.apache.lucene.document.TextField
 import org.apache.lucene.index.DirectoryReader
 import org.apache.lucene.index.IndexFormatTooOldException
+import org.apache.lucene.index.IndexNotFoundException
 import org.apache.lucene.index.IndexWriter
 import org.apache.lucene.index.IndexWriterConfig
 import org.apache.lucene.search.IndexSearcher
@@ -39,7 +40,10 @@ import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.CsvSource
+import org.junit.jupiter.params.provider.MethodSource
+import java.io.IOException
 import java.nio.file.Files
+import java.util.stream.Stream
 
 class FullTextSearchTest {
 
@@ -147,8 +151,9 @@ class FullTextSearchTest {
         verify { FSDirectory.open(tempDir) }
     }
 
-    @Test
-    fun testMakeWithExceptionCase() {
+    @ParameterizedTest
+    @MethodSource("provideExceptions")
+    fun testMakeWithExceptionCase(exception: Exception) {
         val tempDir = Files.createTempDirectory("lucene-test")
 
         val config = IndexWriterConfig(StandardAnalyzer())
@@ -165,7 +170,6 @@ class FullTextSearchTest {
         every { FinderIndexFolder.deleteRecursively() } just Runs
 
         //val fsDirectory = mockk<FSDirectory>()
-        val exception = IndexFormatTooOldException("test", 9, 1, 8)
         val fsDirectory = mockk<FSDirectory>()
         every { FSDirectory.open(any<java.nio.file.Path>()) } returns fsDirectory
         every { FSDirectory.open(any<java.nio.file.Path>(), any()) } returns fsDirectory
@@ -188,6 +192,18 @@ class FullTextSearchTest {
         verify { FSDirectory.open(tempDir) }
         verify { fsDirectory.close() }
         verify { FinderIndexFolder.deleteRecursively() }
+    }
+
+    companion object {
+
+        @JvmStatic
+        fun provideExceptions(): Stream<IOException?> {
+            return Stream.of(
+                IndexFormatTooOldException("test", 9, 1, 8),
+                IndexNotFoundException("no segments* file found")
+            );
+        }
+
     }
 
 }
