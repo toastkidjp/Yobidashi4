@@ -37,7 +37,7 @@ class LauncherJarTimestampReaderTest {
 
     @Test
     fun invoke() {
-        val lastUpdated = subject.invoke("fantastic.jar")
+        val lastUpdated = subject.invoke()
 
         val date = LocalDate.now()
             .format(DateTimeFormatter.ofPattern("yyyy-MM-dd(E)").withLocale(Locale.ENGLISH))
