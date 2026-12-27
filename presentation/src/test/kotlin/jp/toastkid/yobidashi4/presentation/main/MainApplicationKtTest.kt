@@ -3,7 +3,6 @@ package jp.toastkid.yobidashi4.presentation.main
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.material.SnackbarHostState
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.window.TrayState
 import androidx.compose.ui.window.WindowState
 import io.mockk.MockKAnnotations
@@ -188,7 +187,6 @@ class MainApplicationKtTest {
         unmockkAll()
     }
 
-    @OptIn(ExperimentalTestApi::class, ExperimentalFoundationApi::class)
     @Test
     fun test() {
         launchMainApplication(false)
