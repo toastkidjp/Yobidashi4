@@ -23,7 +23,6 @@ import java.nio.file.Files
 import java.nio.file.Path
 import java.util.concurrent.atomic.AtomicReference
 import kotlin.io.path.ExperimentalPathApi
-import kotlin.io.path.deleteRecursively
 import kotlin.io.path.nameWithoutExtension
 import kotlin.io.path.pathString
 
@@ -41,7 +40,7 @@ class FullTextSearchIndexer(private val indexDirectoryPath: Path) {
         } catch (_: IndexFormatTooOldException) {
             directoryReference.get()?.close()
 
-            Path.of("temporary/finder/index").deleteRecursively()
+            FinderIndexFolder.deleteRecursively()
 
             val d = FSDirectory.open(indexDirectoryPath)
             IndexWriter(d, IndexWriterConfig(StandardAnalyzer()))
