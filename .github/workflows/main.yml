@@ -193,7 +193,7 @@ jobs:
     needs: release
     strategy:
       matrix:
-        os: [windows-latest, macos-latest]
+        os: [windows-latest]
       fail-fast: false
     runs-on: ${{ matrix.os }}
 
