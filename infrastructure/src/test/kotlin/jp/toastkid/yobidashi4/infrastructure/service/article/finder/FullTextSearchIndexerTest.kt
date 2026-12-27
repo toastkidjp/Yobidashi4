@@ -16,6 +16,7 @@ import org.apache.lucene.store.FSDirectory
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
+import java.io.IOException
 import java.nio.file.Files
 import java.nio.file.Path
 import java.nio.file.attribute.FileTime
@@ -51,6 +52,7 @@ class FullTextSearchIndexerTest {
         every { path1.nameWithoutExtension } returns "test"
         every { path1.pathString } returns "test.md"
 
+        every { Files.exists(any()) } returns true
         every { Files.list(any()) } answers { Stream.of(path1) }
         every { Files.readString(any()) } returns "test"
         every { Files.getLastModifiedTime(any()) } returns FileTime.fromMillis(0)
