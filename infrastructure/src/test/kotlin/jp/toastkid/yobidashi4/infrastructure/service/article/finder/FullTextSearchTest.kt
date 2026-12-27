@@ -169,7 +169,6 @@ class FullTextSearchTest {
         mockkObject(FinderIndexFolder)
         every { FinderIndexFolder.deleteRecursively() } just Runs
 
-        //val fsDirectory = mockk<FSDirectory>()
         val fsDirectory = mockk<FSDirectory>()
         every { FSDirectory.open(any<java.nio.file.Path>()) } returns fsDirectory
         every { FSDirectory.open(any<java.nio.file.Path>(), any()) } returns fsDirectory
