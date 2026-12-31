@@ -65,7 +65,7 @@ class ChatTabViewModel(
 
     fun messages(): List<ChatMessage> = messages
 
-    private val currentModel = mutableStateOf(GenerativeAiModel.GEMINI_2_5_FLASH_LITE)
+    private val currentModel = mutableStateOf(GenerativeAiModel.default())
 
     fun modelIcon(model: GenerativeAiModel) = iconMapper(model)
 
