@@ -16,6 +16,12 @@ enum class GenerativeAiModel(
     private val image: Boolean = false
 ) {
 
+    GEMINI_3_6_FLASH(
+        "Gemini 3.6 Flash",
+        "gemini-3.6-flash",
+        "v1beta",
+        thinking = false
+    ),
     GEMINI_3_8_FLASH(
         "Gemini 3.8 Flash",
         "gemini-3.8-flash",
@@ -50,7 +56,7 @@ enum class GenerativeAiModel(
     fun thinking() = thinking
 
     companion object {
-        fun default() = GEMINI_2_5_FLASH_LITE
+        fun default() = GEMINI_3_6_FLASH
     }
 
 }
