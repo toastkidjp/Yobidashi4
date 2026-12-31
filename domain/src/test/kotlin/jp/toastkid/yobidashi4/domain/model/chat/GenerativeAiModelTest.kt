@@ -7,6 +7,7 @@
  */
 package jp.toastkid.yobidashi4.domain.model.chat
 
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Test
 
@@ -15,6 +16,11 @@ class GenerativeAiModelTest {
     @Test
     fun default() {
         assertSame(GenerativeAiModel.GEMINI_2_5_FLASH_LITE, GenerativeAiModel.default())
+    }
+
+    @Test
+    fun property() {
+        assertFalse(GenerativeAiModel.GEMINI_3_8_FLASH.thinking())
     }
 
 }
