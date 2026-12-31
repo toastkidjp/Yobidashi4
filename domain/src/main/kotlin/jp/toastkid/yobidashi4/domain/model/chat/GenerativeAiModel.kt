@@ -16,32 +16,29 @@ enum class GenerativeAiModel(
     private val image: Boolean = false
 ) {
 
-    GEMINI_3_6_FLASH(
-        "Gemini 3.6 Flash",
-        "gemini-3.6-flash",
+    GEMINI_3_8_FLASH(
+        "Gemini 3.8 Flash",
+        "gemini-3.8-flash",
         "v1beta",
         thinking = false
     ),
-    GEMINI_3_5_FLASH(
-        "Gemini 3.5 Flash",
-        "gemini-3.5-flash",
+    GEMINI_4_ARGON(
+        "Gemini 4 Argon",
+        "gemini-4-argon",
         "v1beta",
+        thinking = false
+    ),
+    GEMINI_4_HYDROGEN(
+        "Gemini 4 Hydrogen",
+        "gemini-4-hydrogen",
+        "v1beta",
+        thinking = false
     ),
     GEMINI_3_5_FLASH_LITE(
         "Gemini 3.5 Flash Lite",
         "gemini-3.5-flash-lite",
         "v1beta",
         thinking = false
-    ),
-    GEMINI_3_1_FLASH_LITE(
-        "Gemini 3.1 Flash Lite",
-        "gemini-3.1-flash-lite",
-        "v1beta"
-    ),
-    GEMINI_3_0_FLASH(
-        "Gemini 3 Flash",
-        "gemini-3-flash-preview",
-        "v1beta"
     ),
     GEMINI_2_5_FLASH(
         "Gemini 2.5 Flash",
@@ -54,16 +51,6 @@ enum class GenerativeAiModel(
         "gemini-2.5-flash-lite",
         "v1beta",
         true
-    ),
-    GEMINI_2_5_FLASH_WITHOUT_WEB_GROUNDING(
-        "Gemini 2.5 Flash(Web Grounding なし)",
-        "gemini-2.5-flash",
-        "v1beta",
-    ),
-    GEMINI_2_5_FLASH_LITE_WITHOUT_WEB_GROUNDING(
-        "Gemini 2.5 Flash Lite(Web Grounding なし)",
-        "gemini-2.5-flash-lite",
-        "v1beta",
     ),
     ;
 
