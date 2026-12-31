@@ -34,12 +34,6 @@ enum class GenerativeAiModel(
         "v1beta",
         thinking = false
     ),
-    GEMINI_2_5_FLASH_LITE(
-        "Gemini 2.5 Flash Lite",
-        "gemini-2.5-flash-lite",
-        "v1beta",
-        true
-    ),
     ;
 
     fun label(): String = label
