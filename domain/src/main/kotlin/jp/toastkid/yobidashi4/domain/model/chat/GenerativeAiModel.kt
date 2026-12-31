@@ -65,6 +65,8 @@ enum class GenerativeAiModel(
 
     fun webGrounding() = webGrounding
 
+    fun thinking() = thinking
+
     companion object {
         fun default() = GEMINI_2_5_FLASH_LITE
     }
