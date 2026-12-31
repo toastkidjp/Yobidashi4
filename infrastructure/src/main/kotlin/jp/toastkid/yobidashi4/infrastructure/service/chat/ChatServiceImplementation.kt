@@ -18,6 +18,8 @@ import org.koin.core.annotation.Single
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 import org.koin.core.parameter.ParametersHolder
+import org.slf4j.LoggerFactory
+import java.io.IOException
 import java.util.concurrent.atomic.AtomicReference
 
 @Single
@@ -46,10 +48,14 @@ class ChatServiceImplementation : ChatService, KoinComponent {
         val chat = Chat(messages)
 
         val repository = repositories.getOrElse(model, repositories.values::first)
-        repository.request(
-            chat.makeContent(model.webGrounding(), model.image()),
-            onUpdate
-        )
+        try {
+            repository.request(
+                chat.makeContent(model.webGrounding(), model.thinking(), model.image()),
+                onUpdate
+            )
+        } catch (e: IOException) {
+            LoggerFactory.getLogger(javaClass).warn("I/O exception", e)
+        }
 
         return null
     }
