@@ -22,12 +22,6 @@ enum class GenerativeAiModel(
         "v1beta",
         thinking = false
     ),
-    GEMINI_4_ARGON(
-        "Gemini 4 Argon",
-        "gemini-4-argon",
-        "v1beta",
-        thinking = false
-    ),
     GEMINI_4_HYDROGEN(
         "Gemini 4 Hydrogen",
         "gemini-4-hydrogen",
