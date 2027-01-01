@@ -99,9 +99,9 @@ class WebSearchBoxViewModelTest {
     fun chooseWebSearchItem() {
         subject.setOpenDropdown()
 
-        subject.choose(WebSearchItem.from(GenerativeAiModel.GEMINI_2_5_FLASH_LITE))
+        subject.choose(WebSearchItem.from(GenerativeAiModel.default()))
 
-        assertEquals(GenerativeAiModel.GEMINI_2_5_FLASH_LITE.label(), subject.currentSiteName())
+        assertEquals(GenerativeAiModel.default().label(), subject.currentSiteName())
         assertFalse(subject.openingDropdown())
     }
 
