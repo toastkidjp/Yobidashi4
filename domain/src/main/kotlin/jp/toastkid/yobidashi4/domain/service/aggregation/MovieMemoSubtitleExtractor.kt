@@ -18,7 +18,6 @@ class MovieMemoSubtitleExtractor(private val articlesReaderService: ArticlesRead
     override operator fun invoke(keyword: String): MovieMemoExtractorResult {
         val result = MovieMemoExtractorResult()
         articlesReaderService.invoke()
-                .parallel()
                 .filter { it.fileName.toString().startsWith(keyword) }
                 .map(::findMovieNames)
                 .filter(::keepIsNotEmpty)
