@@ -136,7 +136,7 @@ class ChatTabViewModelTest {
         assertEquals(4, subject.messages().size)
 
         subject.textInput().setTextAndPlaceCursorAtEnd("Image send")
-        subject.chooseModel(GenerativeAiModel.GEMINI_2_5_FLASH_LITE_WITHOUT_WEB_GROUNDING)
+        subject.chooseModel(GenerativeAiModel.default())
         subject.send()
         capturingSlot.captured.invoke(ChatResponseItem("2nd Answer"))
         assertEquals(6, subject.messages().size)
@@ -373,7 +373,7 @@ class ChatTabViewModelTest {
 
     @Test
     fun modelIcon() {
-        val model = GenerativeAiModel.GEMINI_3_0_FLASH
+        val model = GenerativeAiModel.default()
         subject.modelIcon(model)
 
         verify { iconMapper.invoke(model) }
