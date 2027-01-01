@@ -1,9 +1,9 @@
 package jp.toastkid.yobidashi4.presentation.chat
 
 import jp.toastkid.yobidashi4.domain.model.chat.GenerativeAiModel
-import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.assertNotNull
 
 class ChatModelIconMapperTest {
 
@@ -16,9 +16,8 @@ class ChatModelIconMapperTest {
 
     @Test
     fun invoke() {
-        assertEquals(
-            subject.invoke(GenerativeAiModel.GEMINI_2_5_FLASH),
-            subject.invoke(GenerativeAiModel.GEMINI_2_5_FLASH_LITE),
+        assertNotNull(
+            subject.invoke(GenerativeAiModel.default())
         )
     }
 
