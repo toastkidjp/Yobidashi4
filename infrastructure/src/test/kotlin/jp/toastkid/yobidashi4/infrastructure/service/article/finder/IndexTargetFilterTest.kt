@@ -56,6 +56,7 @@ class IndexTargetFilterTest {
     fun setUp() {
         MockKAnnotations.init(this)
         mockkStatic(Files::class)
+        every { Files.exists(any()) } returns true
         every { Files.isDirectory(any()) } returns false
         every { Files.isReadable(any()) } returns true
         every { Files.list(folder) } answers { Stream.of(segment1, notSegment, segment2, segmentExceptionCase) }
