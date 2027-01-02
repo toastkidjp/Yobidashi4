@@ -46,6 +46,7 @@ class ChatApi(
 
         if (connection.responseCode != 200) {
             LoggerFactory.getLogger(javaClass).error("return error ${connection.responseCode} ${String(connection.errorStream.readAllBytes())}")
+            streamLineConsumer(ChatResponseItem.error())
             return
         }
 
