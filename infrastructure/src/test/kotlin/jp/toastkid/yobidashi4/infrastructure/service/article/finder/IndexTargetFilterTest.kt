@@ -110,4 +110,11 @@ class IndexTargetFilterTest {
         assertTrue(subject.invoke(item2))
     }
 
+    @Test
+    fun doesNotExistsCase() {
+        every { Files.exists(any()) } returns false
+
+        IndexTargetFilter(folder)
+    }
+
 }
