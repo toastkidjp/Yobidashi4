@@ -103,6 +103,7 @@ class ChatServiceImplementationTest {
         val model = mockk<GenerativeAiModel>()
         every { model.webGrounding() } returns false
         every { model.image() } returns false
+        every { model.thinking() } returns false
 
         subject.send(mutableListOf(ChatMessage("user", "test")), model, callback)
 
