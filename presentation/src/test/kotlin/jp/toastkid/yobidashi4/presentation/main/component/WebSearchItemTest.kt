@@ -27,9 +27,9 @@ class WebSearchItemTest {
         every { viewModel.askGenerativeAi(any(), any()) } just Runs
         every { viewModel.currentTab() } returns null
 
-        val from = WebSearchItem.from(GenerativeAiModel.GEMINI_3_0_FLASH)
+        val from = WebSearchItem.from(GenerativeAiModel.default())
 
-        assertEquals(GenerativeAiModel.GEMINI_3_0_FLASH.label(), from.label)
+        assertEquals(GenerativeAiModel.default().label(), from.label)
         from.action(viewModel, "test")
         verify(inverse = true) { viewModel.openUrl(any(), any()) }
         verify { viewModel.askGenerativeAi(any(), any()) }
